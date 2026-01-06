@@ -1,0 +1,50 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: cloud-loadtest-backend
+    
+  datasource:
+    url: jdbc:postgresql://localhost:5432/cloudloadtest
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+    
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+        
+  security:
+    user:
+      name: admin
+      password: admin
+
+# JWT Configuration
+jwt:
+  secret: ${JWT_SECRET:404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970}
+  expiration: 86400000  # 24 hours in milliseconds
+  
+# Load Testing Configuration
+loadtest:
+  max-rps: 1000  # Maximum requests per second (configurable by admin)
+  max-duration: 3600  # Maximum test duration in seconds (1 hour)
+  allowed-domains:
+    - localhost
+    - 127.0.0.1
+    - example.com
+  thread-pool-size: 100
+  request-timeout: 30000  # 30 seconds
+
+logging:
+  level:
+    com.cloudsim.loadtest: DEBUG
+    org.springframework.security: DEBUG
+    org.hibernate.SQL: DEBUG

@@ -1,0 +1,52 @@
+server:
+  port: 8081
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: cloud-loadtest-backend
+    
+  datasource:
+    url: jdbc:h2:mem:cloudloadtest
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+    
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+    
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+        format_sql: true
+        
+  security:
+    user:
+      name: admin
+      password: admin
+
+# JWT Configuration
+jwt:
+  secret: ${JWT_SECRET:404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970}
+  expiration: 86400000  # 24 hours in milliseconds
+  
+# Load Testing Configuration
+loadtest:
+  max-rps: 1000  # Maximum requests per second (configurable by admin)
+  max-duration: 3600  # Maximum test duration in seconds (1 hour)
+  allowed-domains: localhost,127.0.0.1,example.com,arvaastra.me,google.com,httpbin.org,http://localhost:5173,http://localhost:5174
+  thread-pool-size: 100
+  request-timeout: 30000  # 30 seconds
+
+logging:
+  level:
+    com.cloudsim.loadtest: DEBUG
+    org.springframework.security: DEBUG
+    org.hibernate.SQL: DEBUG
